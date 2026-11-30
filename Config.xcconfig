@@ -1,0 +1,12 @@
+//
+//  Config.xcconfig
+//  CineApp
+//
+//  Created by Mora Hakim on 30/11/26.
+//
+
+// Configuration settings file format documentation can be found at:
+// https://help.apple.com/xcode/#/dev745c5c974
+#include? "Secrets.xcconfig"
+
+INFOPLIST_KEY_TMDBAccessToken = $(TMDB_ACCESS_TOKEN)

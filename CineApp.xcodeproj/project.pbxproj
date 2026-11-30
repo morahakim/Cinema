@@ -6,30 +6,43 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		3727E8DC30BD5A2C000A88FC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3727E8D530BD5A2C000A88FC /* Assets.xcassets */; };
+		3727E8DE30BD5A2C000A88FC /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 3727E8D830BD5A2C000A88FC /* LaunchScreen.storyboard */; };
+		3727E8DF30BD5A2C000A88FC /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3727E8D430BD5A2C000A88FC /* AppDelegate.swift */; };
+		3727E8E030BD5A2C000A88FC /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3727E8D930BD5A2C000A88FC /* SceneDelegate.swift */; };
+		3727E8E130BD5A2C000A88FC /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3727E8DA30BD5A2C000A88FC /* ViewController.swift */; };
+		3727E8F230BD5D7C000A88FC /* Genre.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3727E8F130BD5D7C000A88FC /* Genre.swift */; };
+		3727E8F430BD5DC0000A88FC /* GenreContracts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3727E8F330BD5DC0000A88FC /* GenreContracts.swift */; };
+		3727E8F630BD5F44000A88FC /* TMDBAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3727E8F530BD5F44000A88FC /* TMDBAPIService.swift */; };
+		3727E8F830BD6402000A88FC /* GenreInteractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3727E8F730BD6402000A88FC /* GenreInteractor.swift */; };
+		3727E8FC30BD6643000A88FC /* TMDBConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3727E8FB30BD6643000A88FC /* TMDBConfiguration.swift */; };
+		3727E8FE30BD7222000A88FC /* GenrePresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3727E8FD30BD7222000A88FC /* GenrePresenter.swift */; };
+		3727E90030BD759D000A88FC /* GenreCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3727E8FF30BD759D000A88FC /* GenreCollectionViewCell.swift */; };
+		3727E90230BD7839000A88FC /* GenreRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3727E90130BD7839000A88FC /* GenreRouter.swift */; };
+		3727E90430BD78C5000A88FC /* GenreViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3727E90330BD78C5000A88FC /* GenreViewController.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		3727E8B430BD56F8000A88FC /* CineApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CineApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3727E8D430BD5A2C000A88FC /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		3727E8D530BD5A2C000A88FC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		3727E8D630BD5A2C000A88FC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		3727E8D730BD5A2C000A88FC /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		3727E8D930BD5A2C000A88FC /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		3727E8DA30BD5A2C000A88FC /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		3727E8F130BD5D7C000A88FC /* Genre.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Genre.swift; sourceTree = "<group>"; };
+		3727E8F330BD5DC0000A88FC /* GenreContracts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenreContracts.swift; sourceTree = "<group>"; };
+		3727E8F530BD5F44000A88FC /* TMDBAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TMDBAPIService.swift; sourceTree = "<group>"; };
+		3727E8F730BD6402000A88FC /* GenreInteractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenreInteractor.swift; sourceTree = "<group>"; };
+		3727E8F930BD64E3000A88FC /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
+		3727E8FA30BD64FF000A88FC /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig; sourceTree = "<group>"; };
+		3727E8FB30BD6643000A88FC /* TMDBConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TMDBConfiguration.swift; sourceTree = "<group>"; };
+		3727E8FD30BD7222000A88FC /* GenrePresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenrePresenter.swift; sourceTree = "<group>"; };
+		3727E8FF30BD759D000A88FC /* GenreCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenreCollectionViewCell.swift; sourceTree = "<group>"; };
+		3727E90130BD7839000A88FC /* GenreRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenreRouter.swift; sourceTree = "<group>"; };
+		3727E90330BD78C5000A88FC /* GenreViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenreViewController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
-
-/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		3727E8C630BD56FB000A88FC /* Exceptions for "CineApp" folder in "CineApp" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Info.plist,
-			);
-			target = 3727E8B330BD56F7000A88FC /* CineApp */;
-		};
-/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
-
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		3727E8B630BD56F8000A88FC /* CineApp */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				3727E8C630BD56FB000A88FC /* Exceptions for "CineApp" folder in "CineApp" target */,
-			);
-			path = CineApp;
-			sourceTree = "<group>";
-		};
-/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		3727E8B130BD56F7000A88FC /* Frameworks */ = {
@@ -45,7 +58,9 @@
 		3727E8AB30BD56F7000A88FC = {
 			isa = PBXGroup;
 			children = (
-				3727E8B630BD56F8000A88FC /* CineApp */,
+				3727E8FA30BD64FF000A88FC /* Secrets.xcconfig */,
+				3727E8F930BD64E3000A88FC /* Config.xcconfig */,
+				3727E8DB30BD5A2C000A88FC /* CineApp */,
 				3727E8B530BD56F8000A88FC /* Products */,
 			);
 			sourceTree = "<group>";
@@ -56,6 +71,172 @@
 				3727E8B430BD56F8000A88FC /* CineApp.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		3727E8D130BD5A2C000A88FC /* Application */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Application;
+			sourceTree = "<group>";
+		};
+		3727E8D230BD5A2C000A88FC /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				3727E8E730BD5A8E000A88FC /* Utilities */,
+				3727E8E630BD5A85000A88FC /* Extensions */,
+				3727E8E530BD5A7D000A88FC /* Constants */,
+				3727E8E430BD5A75000A88FC /* Network */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		3727E8D330BD5A2C000A88FC /* Modules */ = {
+			isa = PBXGroup;
+			children = (
+				3727E8EB30BD5AC1000A88FC /* Review */,
+				3727E8EA30BD5AB9000A88FC /* MovieDetail */,
+				3727E8E930BD5AB1000A88FC /* Movie */,
+				3727E8E830BD5AAB000A88FC /* Genre */,
+			);
+			path = Modules;
+			sourceTree = "<group>";
+		};
+		3727E8DB30BD5A2C000A88FC /* CineApp */ = {
+			isa = PBXGroup;
+			children = (
+				3727E8E330BD5A66000A88FC /* SupportingFiles */,
+				3727E8E230BD5A4E000A88FC /* Resources */,
+				3727E8D130BD5A2C000A88FC /* Application */,
+				3727E8D230BD5A2C000A88FC /* Core */,
+				3727E8D330BD5A2C000A88FC /* Modules */,
+				3727E8D430BD5A2C000A88FC /* AppDelegate.swift */,
+				3727E8D530BD5A2C000A88FC /* Assets.xcassets */,
+				3727E8D630BD5A2C000A88FC /* Info.plist */,
+				3727E8D830BD5A2C000A88FC /* LaunchScreen.storyboard */,
+				3727E8D930BD5A2C000A88FC /* SceneDelegate.swift */,
+				3727E8DA30BD5A2C000A88FC /* ViewController.swift */,
+			);
+			path = CineApp;
+			sourceTree = "<group>";
+		};
+		3727E8E230BD5A4E000A88FC /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		3727E8E330BD5A66000A88FC /* SupportingFiles */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = SupportingFiles;
+			sourceTree = "<group>";
+		};
+		3727E8E430BD5A75000A88FC /* Network */ = {
+			isa = PBXGroup;
+			children = (
+				3727E8F530BD5F44000A88FC /* TMDBAPIService.swift */,
+			);
+			path = Network;
+			sourceTree = "<group>";
+		};
+		3727E8E530BD5A7D000A88FC /* Constants */ = {
+			isa = PBXGroup;
+			children = (
+				3727E8FB30BD6643000A88FC /* TMDBConfiguration.swift */,
+			);
+			path = Constants;
+			sourceTree = "<group>";
+		};
+		3727E8E630BD5A85000A88FC /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		3727E8E730BD5A8E000A88FC /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		3727E8E830BD5AAB000A88FC /* Genre */ = {
+			isa = PBXGroup;
+			children = (
+				3727E8F030BD5D69000A88FC /* View */,
+				3727E8EF30BD5D64000A88FC /* Router */,
+				3727E8EE30BD5D5B000A88FC /* Presenter */,
+				3727E8ED30BD5D4F000A88FC /* Interactor */,
+				3727E8EC30BD5D47000A88FC /* Entity */,
+				3727E8F330BD5DC0000A88FC /* GenreContracts.swift */,
+			);
+			path = Genre;
+			sourceTree = "<group>";
+		};
+		3727E8E930BD5AB1000A88FC /* Movie */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Movie;
+			sourceTree = "<group>";
+		};
+		3727E8EA30BD5AB9000A88FC /* MovieDetail */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = MovieDetail;
+			sourceTree = "<group>";
+		};
+		3727E8EB30BD5AC1000A88FC /* Review */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Review;
+			sourceTree = "<group>";
+		};
+		3727E8EC30BD5D47000A88FC /* Entity */ = {
+			isa = PBXGroup;
+			children = (
+				3727E8F130BD5D7C000A88FC /* Genre.swift */,
+			);
+			path = Entity;
+			sourceTree = "<group>";
+		};
+		3727E8ED30BD5D4F000A88FC /* Interactor */ = {
+			isa = PBXGroup;
+			children = (
+				3727E8F730BD6402000A88FC /* GenreInteractor.swift */,
+			);
+			path = Interactor;
+			sourceTree = "<group>";
+		};
+		3727E8EE30BD5D5B000A88FC /* Presenter */ = {
+			isa = PBXGroup;
+			children = (
+				3727E8FD30BD7222000A88FC /* GenrePresenter.swift */,
+			);
+			path = Presenter;
+			sourceTree = "<group>";
+		};
+		3727E8EF30BD5D64000A88FC /* Router */ = {
+			isa = PBXGroup;
+			children = (
+				3727E90130BD7839000A88FC /* GenreRouter.swift */,
+			);
+			path = Router;
+			sourceTree = "<group>";
+		};
+		3727E8F030BD5D69000A88FC /* View */ = {
+			isa = PBXGroup;
+			children = (
+				3727E8FF30BD759D000A88FC /* GenreCollectionViewCell.swift */,
+				3727E90330BD78C5000A88FC /* GenreViewController.swift */,
+			);
+			path = View;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -72,9 +253,6 @@
 			buildRules = (
 			);
 			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				3727E8B630BD56F8000A88FC /* CineApp */,
 			);
 			name = CineApp;
 			packageProductDependencies = (
@@ -122,6 +300,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3727E8DC30BD5A2C000A88FC /* Assets.xcassets in Resources */,
+				3727E8DE30BD5A2C000A88FC /* LaunchScreen.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -132,10 +312,33 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3727E8DF30BD5A2C000A88FC /* AppDelegate.swift in Sources */,
+				3727E8FC30BD6643000A88FC /* TMDBConfiguration.swift in Sources */,
+				3727E8F830BD6402000A88FC /* GenreInteractor.swift in Sources */,
+				3727E8E030BD5A2C000A88FC /* SceneDelegate.swift in Sources */,
+				3727E90430BD78C5000A88FC /* GenreViewController.swift in Sources */,
+				3727E8E130BD5A2C000A88FC /* ViewController.swift in Sources */,
+				3727E90230BD7839000A88FC /* GenreRouter.swift in Sources */,
+				3727E8F230BD5D7C000A88FC /* Genre.swift in Sources */,
+				3727E90030BD759D000A88FC /* GenreCollectionViewCell.swift in Sources */,
+				3727E8FE30BD7222000A88FC /* GenrePresenter.swift in Sources */,
+				3727E8F430BD5DC0000A88FC /* GenreContracts.swift in Sources */,
+				3727E8F630BD5F44000A88FC /* TMDBAPIService.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		3727E8D830BD5A2C000A88FC /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				3727E8D730BD5A2C000A88FC /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		3727E8C830BD56FB000A88FC /* Debug */ = {
@@ -153,12 +356,13 @@
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = mora.CineApp;
+				PRODUCT_BUNDLE_IDENTIFIER = mora.CineApp.cine;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -181,12 +385,13 @@
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = mora.CineApp;
+				PRODUCT_BUNDLE_IDENTIFIER = mora.CineApp.cine;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -196,6 +401,7 @@
 		};
 		3727E8CA30BD56FB000A88FC /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3727E8F930BD64E3000A88FC /* Config.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -259,6 +465,7 @@
 		};
 		3727E8CB30BD56FB000A88FC /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3727E8F930BD64E3000A88FC /* Config.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
