@@ -126,7 +126,7 @@ extension GenreViewController: GenreViewProtocol {
         stateLabel.isHidden = true
         button.isHidden = true
         
-        activityIndicator.isHidden = false
+        activityIndicator.startAnimating()
     }
     
     func hideLoading() {
@@ -182,5 +182,13 @@ extension GenreViewController: UICollectionViewDelegateFlowLayout, UICollectionV
         return CGSize(
             width: itemWidth, height: 80
         )
+    }
+    
+    func collectionView(
+        _ collectionView: UICollectionView,
+        didSelectItemAt indexPath: IndexPath
+    ) {
+        let genre = genres[indexPath.item]
+        presenter?.didSelectGenre(genre)
     }
 }

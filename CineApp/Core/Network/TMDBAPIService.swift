@@ -9,6 +9,8 @@ import Foundation
 
 protocol TMDBAPIServiceProtocol {
     func fetchMovieGenres() async throws -> [Genre]
+    
+    func fetchMovies(genreId: Int, page: Int) async throws -> MovieResponse
 }
 
 final class TMDBAPIService: TMDBAPIServiceProtocol {
@@ -55,7 +57,47 @@ final class TMDBAPIService: TMDBAPIServiceProtocol {
         }
     }
     
-    
+    func fetchMovies(genreId: Int, page: Int) async throws -> MovieResponse {
+        guard !accessToken.isEmpty else {
+            throw TMDBError.missingAccessToken
+        }
+        
+        var components = URLComponents(string: "\(baseURL)/discover/movie")
+        
+        components?.queryItems = [
+            URLQueryItem(name: "with_genres", value: String(genreId)),
+            URLQueryItem(name: "page", value: String(page))
+        ]
+        
+        guard let url = components?.url else {
+            throw TMDBError.invalidURL
+        }
+        
+        var request = URLRequest(url: url)
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        
+        let (data, response) = try await session.data(for: request)
+        
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw TMDBError.invalidResponse
+        }
+        
+        guard (200...299).contains(httpResponse.statusCode) else {
+            let errorBody = String(
+                data: data,
+                encoding: .utf8
+            ) ?? "No response body"
+
+            throw TMDBError.httpError(statusCode: httpResponse.statusCode)
+        }
+        
+        do {
+            return try JSONDecoder().decode(MovieResponse.self, from: data)
+        } catch {
+            throw TMDBError.decodingFailed
+        }
+    }
 }
 
 private struct GenreResponse: Decodable {

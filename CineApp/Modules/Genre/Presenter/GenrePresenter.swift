@@ -6,16 +6,23 @@
 //
 
 import Foundation
+import UIKit
 
 @MainActor
 final class GenrePresenter: GenrePresenterProtocol {
     
     private weak var view: GenreViewProtocol?
     private let interactor: GenreInteractorInputProtocol
+    private let router: GenreRouterProtocol
     
-    init(view: GenreViewProtocol? = nil, interactor: GenreInteractorInputProtocol) {
+    init(
+        view: GenreViewProtocol,
+        interactor: GenreInteractorInputProtocol,
+        router: GenreRouterProtocol
+    ) {
         self.view = view
         self.interactor = interactor
+        self.router = router
     }
     
     func onViewDidLoad() {
@@ -52,5 +59,10 @@ final class GenrePresenter: GenrePresenterProtocol {
         } catch {
             view?.showError("error for show the genre")
         }
+    }
+    
+    func didSelectGenre(_ genre: Genre) {
+        guard let view = view as? UIViewController else { return }
+        router.navigateToMovies(from: view, genre: genre)
     }
 }

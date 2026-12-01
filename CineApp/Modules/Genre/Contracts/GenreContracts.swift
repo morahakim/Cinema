@@ -20,6 +20,7 @@ protocol GenreViewProtocol: AnyObject {
 protocol GenrePresenterProtocol: AnyObject {
     func onViewDidLoad()
     func onRetryTapped()
+    func didSelectGenre(_ genre: Genre)
 }
 
 @MainActor
@@ -30,4 +31,5 @@ protocol GenreInteractorInputProtocol: AnyObject {
 @MainActor
 protocol GenreRouterProtocol: AnyObject {
     static func createModule() -> UIViewController
+    func navigateToMovies(from view: UIViewController, genre: Genre)
 }
