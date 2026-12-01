@@ -29,6 +29,7 @@
 		3749F91830BEC0640059F926 /* MovieCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3749F91730BEC0640059F926 /* MovieCollectionViewCell.swift */; };
 		3749F91A30BEC0870059F926 /* MovieViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3749F91930BEC0870059F926 /* MovieViewController.swift */; };
 		3749F91D30BEC15D0059F926 /* MovieRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3749F91C30BEC15D0059F926 /* MovieRouter.swift */; };
+		3749F91F30BEC4BB0059F926 /* ImageLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3749F91E30BEC4BB0059F926 /* ImageLoader.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -58,6 +59,7 @@
 		3749F91730BEC0640059F926 /* MovieCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieCollectionViewCell.swift; sourceTree = "<group>"; };
 		3749F91930BEC0870059F926 /* MovieViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieViewController.swift; sourceTree = "<group>"; };
 		3749F91C30BEC15D0059F926 /* MovieRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieRouter.swift; sourceTree = "<group>"; };
+		3749F91E30BEC4BB0059F926 /* ImageLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageLoader.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -176,6 +178,7 @@
 		3727E8E730BD5A8E000A88FC /* Utilities */ = {
 			isa = PBXGroup;
 			children = (
+				3749F91E30BEC4BB0059F926 /* ImageLoader.swift */,
 			);
 			path = Utilities;
 			sourceTree = "<group>";
@@ -406,6 +409,7 @@
 				3749F90E30BEB9A40059F926 /* MovieInteractor.swift in Sources */,
 				3727E90030BD759D000A88FC /* GenreCollectionViewCell.swift in Sources */,
 				3749F91D30BEC15D0059F926 /* MovieRouter.swift in Sources */,
+				3749F91F30BEC4BB0059F926 /* ImageLoader.swift in Sources */,
 				3749F91A30BEC0870059F926 /* MovieViewController.swift in Sources */,
 				3727E8FE30BD7222000A88FC /* GenrePresenter.swift in Sources */,
 				3727E8F430BD5DC0000A88FC /* GenreContracts.swift in Sources */,

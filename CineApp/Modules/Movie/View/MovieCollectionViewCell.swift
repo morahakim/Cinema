@@ -11,6 +11,9 @@ import UIKit
 final class MovieCollectionViewCell: UICollectionViewCell {
 
     static let identifier = "MovieCollectionViewCell"
+    
+    private var imageTask: Task<Void, Never>?
+    private var representedURL: URL?
 
     private let titleLabel: UILabel = {
         let label = UILabel()
@@ -34,6 +37,15 @@ final class MovieCollectionViewCell: UICollectionViewCell {
         label.textColor = .systemOrange
         return label
     }()
+    
+    private let posterImageView: UIImageView = {
+        let imageView = UIImageView()
+        imageView.contentMode = .scaleAspectFill
+        imageView.clipsToBounds = true
+        imageView.layer.cornerRadius = 8
+        imageView.backgroundColor = .tertiarySystemBackground
+        return imageView
+    }()
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -44,6 +56,16 @@ final class MovieCollectionViewCell: UICollectionViewCell {
         fatalError("init(coder:) has not been implemented")
     }
 
+    override func prepareForReuse() {
+        super.prepareForReuse()
+
+        imageTask?.cancel()
+        imageTask = nil
+        representedURL = nil
+
+        posterImageView.image = UIImage(systemName: "film")
+    }
+    
     private func setupUI() {
         contentView.backgroundColor = .secondarySystemBackground
         contentView.layer.cornerRadius = 12
@@ -57,26 +79,39 @@ final class MovieCollectionViewCell: UICollectionViewCell {
 
         stackView.axis = .vertical
         stackView.spacing = 8
+        stackView.distribution = .fill
 
+        contentView.addSubview(posterImageView)
         contentView.addSubview(stackView)
+
+        posterImageView.translatesAutoresizingMaskIntoConstraints = false
         stackView.translatesAutoresizingMaskIntoConstraints = false
 
         NSLayoutConstraint.activate([
-            stackView.topAnchor.constraint(
-                equalTo: contentView.topAnchor,
-                constant: 12
-            ),
-            stackView.leadingAnchor.constraint(
+            posterImageView.leadingAnchor.constraint(
                 equalTo: contentView.leadingAnchor,
+                constant: 10
+            ),
+            posterImageView.topAnchor.constraint(
+                equalTo: contentView.topAnchor,
+                constant: 10
+            ),
+            posterImageView.bottomAnchor.constraint(
+                equalTo: contentView.bottomAnchor,
+                constant: -10
+            ),
+            posterImageView.widthAnchor.constraint(equalToConstant: 85),
+
+            stackView.leadingAnchor.constraint(
+                equalTo: posterImageView.trailingAnchor,
                 constant: 12
             ),
             stackView.trailingAnchor.constraint(
                 equalTo: contentView.trailingAnchor,
                 constant: -12
             ),
-            stackView.bottomAnchor.constraint(
-                lessThanOrEqualTo: contentView.bottomAnchor,
-                constant: -12
+            stackView.centerYAnchor.constraint(
+                equalTo: contentView.centerYAnchor
             )
         ])
     }
@@ -85,5 +120,40 @@ final class MovieCollectionViewCell: UICollectionViewCell {
         titleLabel.text = movie.title
         overviewLabel.text = movie.overview
         ratingLabel.text = "★ \(String(format: "%.1f", movie.voteAverage))"
+
+        imageTask?.cancel()
+        imageTask = nil
+        representedURL = nil
+
+        posterImageView.image = UIImage(systemName: "film")
+
+        guard let posterPath = movie.posterPath,
+              let imageURL = URL(
+                string: "https://image.tmdb.org/t/p/w500\(posterPath)"
+              ) else {
+            return
+        }
+
+        representedURL = imageURL
+
+        imageTask = Task { [weak self] in
+            do {
+                let image = try await ImageLoader.shared.loadImage(
+                    from: imageURL
+                )
+
+                guard !Task.isCancelled,
+                      let self,
+                      self.representedURL == imageURL else {
+                    return
+                }
+
+                self.posterImageView.image = image
+
+            } catch {
+                guard !Task.isCancelled else { return }
+                print("Poster loading error:", error)
+            }
+        }
     }
 }
