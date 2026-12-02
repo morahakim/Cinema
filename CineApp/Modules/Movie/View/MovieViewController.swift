@@ -211,6 +211,11 @@ extension MovieViewController: UICollectionViewDelegateFlowLayout {
             presenter?.onLoadMore()
         }
     }
+    
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        let movie = movies[indexPath.item]
+        presenter?.didSelectMovie(movie)
+    }
 }
 
 // MARK: - MovieViewProtocol

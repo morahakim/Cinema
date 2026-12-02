@@ -22,6 +22,7 @@ protocol MoviePresenterProtocol: AnyObject {
     func onViewDidLoad()
     func onRetryTapped()
     func onLoadMore()
+    func didSelectMovie(_ movie: Movie)
 }
 
 protocol MovieInteractorInputProtocol: AnyObject {
@@ -34,4 +35,5 @@ protocol MovieInteractorInputProtocol: AnyObject {
 @MainActor
 protocol MovieRouterProtocol: AnyObject {
     static func createModule(genre: Genre) -> UIViewController
+    func navigateToMovieDetail(from view: UIViewController, movie: Movie)
 }

@@ -6,11 +6,13 @@
 //
 
 import Foundation
+import UIKit
 
 @MainActor
 final class MoviePresenter: MoviePresenterProtocol {
     private weak var view: MovieViewProtocol?
     private var interactor: MovieInteractorInputProtocol
+    private let router: MovieRouterProtocol
     private let genre: Genre
     
     private var movies: [Movie] = []
@@ -18,9 +20,10 @@ final class MoviePresenter: MoviePresenterProtocol {
     private var totalPage = 1
     private var isLoading = false
     
-    init(view: MovieViewProtocol? = nil, interactor: MovieInteractorInputProtocol, genre: Genre) {
+    init(view: MovieViewProtocol? = nil, interactor: MovieInteractorInputProtocol, router: MovieRouterProtocol, genre: Genre) {
         self.view = view
         self.interactor = interactor
+        self.router = router
         self.genre = genre
     }
     
@@ -74,4 +77,10 @@ final class MoviePresenter: MoviePresenterProtocol {
             }
         }
     }
+    
+    func didSelectMovie(_ movie: Movie) {
+        guard let view = view as? UIViewController else { return }
+        router.navigateToMovieDetail(from: view, movie: movie)
+    }
+    
 }

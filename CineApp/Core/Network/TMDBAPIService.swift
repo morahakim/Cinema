@@ -9,8 +9,8 @@ import Foundation
 
 protocol TMDBAPIServiceProtocol {
     func fetchMovieGenres() async throws -> [Genre]
-    
     func fetchMovies(genreId: Int, page: Int) async throws -> MovieResponse
+    func fetchMovieDetails(movieId: Int) async throws -> MovieDetail
 }
 
 final class TMDBAPIService: TMDBAPIServiceProtocol {
@@ -84,7 +84,7 @@ final class TMDBAPIService: TMDBAPIServiceProtocol {
         }
         
         guard (200...299).contains(httpResponse.statusCode) else {
-            let errorBody = String(
+            _ = String(
                 data: data,
                 encoding: .utf8
             ) ?? "No response body"
@@ -94,6 +94,37 @@ final class TMDBAPIService: TMDBAPIServiceProtocol {
         
         do {
             return try JSONDecoder().decode(MovieResponse.self, from: data)
+        } catch {
+            throw TMDBError.decodingFailed
+        }
+    }
+    
+    func fetchMovieDetails(movieId: Int) async throws -> MovieDetail {
+        guard !accessToken.isEmpty else {
+            throw TMDBError.missingAccessToken
+        }
+        
+        guard let url = URL(string: "\(baseURL)/movie/\(movieId)") else {
+            throw TMDBError.missingAccessToken
+        }
+        
+        var urlRequest = URLRequest(url: url)
+        urlRequest.httpMethod = "GET"
+        urlRequest.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        urlRequest.setValue("application/json", forHTTPHeaderField: "Accept")
+        
+        let (data, response) = try await URLSession.shared.data(for: urlRequest)
+        
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw TMDBError.invalidResponse
+        }
+        
+        guard (200...299).contains(httpResponse.statusCode) else {
+            throw TMDBError.httpError(statusCode: httpResponse.statusCode)
+        }
+        
+        do {
+            return try JSONDecoder().decode(MovieDetail.self, from: data)
         } catch {
             throw TMDBError.decodingFailed
         }

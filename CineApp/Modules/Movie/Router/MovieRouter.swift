@@ -14,6 +14,8 @@ final class MovieRouter: MovieRouterProtocol {
     static func createModule(genre: Genre) -> UIViewController {
 
         let view = MovieViewController()
+        
+        let router = MovieRouter()
 
         let apiService = TMDBAPIService(
             accessToken: TMDBConfiguration.accessToken
@@ -25,7 +27,7 @@ final class MovieRouter: MovieRouterProtocol {
 
         let presenter = MoviePresenter(
             view: view,
-            interactor: interactor,
+            interactor: interactor, router: router,
             genre: genre
         )
 
@@ -34,4 +36,10 @@ final class MovieRouter: MovieRouterProtocol {
 
         return view
     }
+    
+    func navigateToMovieDetail(from view: UIViewController, movie: Movie) {
+        let detailViewController = MovieDetailRouter.createModule(movieId: movie.id)
+        view.navigationController?.pushViewController(detailViewController, animated: true)
+    }
+    
 }
