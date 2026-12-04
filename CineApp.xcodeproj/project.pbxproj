@@ -36,6 +36,14 @@
 		3749F94330C004C80059F926 /* MovieDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3749F93630C004C80059F926 /* MovieDetail.swift */; };
 		3749F94430C004C80059F926 /* MovieDetailRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3749F93C30C004C80059F926 /* MovieDetailRouter.swift */; };
 		3749F94630C005350059F926 /* MovieDetailPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3749F93A30C004C80059F926 /* MovieDetailPresenter.swift */; };
+		37C331B530C2A34400E03385 /* Review.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37C331B430C2A34400E03385 /* Review.swift */; };
+		37C331B730C2A44600E03385 /* ReviewResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37C331B630C2A44600E03385 /* ReviewResponse.swift */; };
+		37C331BA30C2A8E100E03385 /* ReviewContract.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37C331B930C2A8E100E03385 /* ReviewContract.swift */; };
+		37C331BD30C2A90B00E03385 /* ReviewInteractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37C331BC30C2A90B00E03385 /* ReviewInteractor.swift */; };
+		37C331C030C2A9A600E03385 /* ReviewPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37C331BF30C2A9A600E03385 /* ReviewPresenter.swift */; };
+		37C331C330C2B0C100E03385 /* ReviewTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37C331C230C2B0C100E03385 /* ReviewTableViewCell.swift */; };
+		37C331C530C2B19000E03385 /* ReviewViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37C331C430C2B19000E03385 /* ReviewViewController.swift */; };
+		37C331C830C2B83900E03385 /* ReviewRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37C331C730C2B83900E03385 /* ReviewRouter.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -72,6 +80,14 @@
 		3749F93A30C004C80059F926 /* MovieDetailPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieDetailPresenter.swift; sourceTree = "<group>"; };
 		3749F93C30C004C80059F926 /* MovieDetailRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieDetailRouter.swift; sourceTree = "<group>"; };
 		3749F93E30C004C80059F926 /* MovieDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieDetailView.swift; sourceTree = "<group>"; };
+		37C331B430C2A34400E03385 /* Review.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Review.swift; sourceTree = "<group>"; };
+		37C331B630C2A44600E03385 /* ReviewResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewResponse.swift; sourceTree = "<group>"; };
+		37C331B930C2A8E100E03385 /* ReviewContract.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewContract.swift; sourceTree = "<group>"; };
+		37C331BC30C2A90B00E03385 /* ReviewInteractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewInteractor.swift; sourceTree = "<group>"; };
+		37C331BF30C2A9A600E03385 /* ReviewPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewPresenter.swift; sourceTree = "<group>"; };
+		37C331C230C2B0C100E03385 /* ReviewTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewTableViewCell.swift; sourceTree = "<group>"; };
+		37C331C430C2B19000E03385 /* ReviewViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewViewController.swift; sourceTree = "<group>"; };
+		37C331C730C2B83900E03385 /* ReviewRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewRouter.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -237,6 +253,12 @@
 		3727E8EB30BD5AC1000A88FC /* Review */ = {
 			isa = PBXGroup;
 			children = (
+				37C331C630C2B82400E03385 /* Router */,
+				37C331C130C2B0B500E03385 /* View */,
+				37C331BE30C2A99800E03385 /* Presenter */,
+				37C331BB30C2A8F900E03385 /* Interactor */,
+				37C331B830C2A8D300E03385 /* Contracts */,
+				37C331B330C2A32E00E03385 /* Entity */,
 			);
 			path = Review;
 			sourceTree = "<group>";
@@ -388,6 +410,56 @@
 			path = View;
 			sourceTree = "<group>";
 		};
+		37C331B330C2A32E00E03385 /* Entity */ = {
+			isa = PBXGroup;
+			children = (
+				37C331B430C2A34400E03385 /* Review.swift */,
+				37C331B630C2A44600E03385 /* ReviewResponse.swift */,
+			);
+			path = Entity;
+			sourceTree = "<group>";
+		};
+		37C331B830C2A8D300E03385 /* Contracts */ = {
+			isa = PBXGroup;
+			children = (
+				37C331B930C2A8E100E03385 /* ReviewContract.swift */,
+			);
+			path = Contracts;
+			sourceTree = "<group>";
+		};
+		37C331BB30C2A8F900E03385 /* Interactor */ = {
+			isa = PBXGroup;
+			children = (
+				37C331BC30C2A90B00E03385 /* ReviewInteractor.swift */,
+			);
+			path = Interactor;
+			sourceTree = "<group>";
+		};
+		37C331BE30C2A99800E03385 /* Presenter */ = {
+			isa = PBXGroup;
+			children = (
+				37C331BF30C2A9A600E03385 /* ReviewPresenter.swift */,
+			);
+			path = Presenter;
+			sourceTree = "<group>";
+		};
+		37C331C130C2B0B500E03385 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				37C331C230C2B0C100E03385 /* ReviewTableViewCell.swift */,
+				37C331C430C2B19000E03385 /* ReviewViewController.swift */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		37C331C630C2B82400E03385 /* Router */ = {
+			isa = PBXGroup;
+			children = (
+				37C331C730C2B83900E03385 /* ReviewRouter.swift */,
+			);
+			path = Router;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -467,23 +539,31 @@
 				3727E8FC30BD6643000A88FC /* TMDBConfiguration.swift in Sources */,
 				3727E8F830BD6402000A88FC /* GenreInteractor.swift in Sources */,
 				3727E8E030BD5A2C000A88FC /* SceneDelegate.swift in Sources */,
+				37C331B730C2A44600E03385 /* ReviewResponse.swift in Sources */,
 				3727E90430BD78C5000A88FC /* GenreViewController.swift in Sources */,
 				3727E8E130BD5A2C000A88FC /* ViewController.swift in Sources */,
 				3727E90230BD7839000A88FC /* GenreRouter.swift in Sources */,
+				37C331B530C2A34400E03385 /* Review.swift in Sources */,
 				3749F90B30BEB09F0059F926 /* MovieResponse.swift in Sources */,
 				3727E8F230BD5D7C000A88FC /* Genre.swift in Sources */,
 				3749F90930BEAFE80059F926 /* MovieEntity.swift in Sources */,
+				37C331C530C2B19000E03385 /* ReviewViewController.swift in Sources */,
 				3749F90E30BEB9A40059F926 /* MovieInteractor.swift in Sources */,
 				3727E90030BD759D000A88FC /* GenreCollectionViewCell.swift in Sources */,
 				3749F91D30BEC15D0059F926 /* MovieRouter.swift in Sources */,
 				3749F91F30BEC4BB0059F926 /* ImageLoader.swift in Sources */,
+				37C331C830C2B83900E03385 /* ReviewRouter.swift in Sources */,
 				3749F94030C004C80059F926 /* MovieDetailInteractor.swift in Sources */,
+				37C331BA30C2A8E100E03385 /* ReviewContract.swift in Sources */,
 				3749F94130C004C80059F926 /* MovieDetailView.swift in Sources */,
 				3749F94230C004C80059F926 /* MovieDetailContract.swift in Sources */,
 				3749F94330C004C80059F926 /* MovieDetail.swift in Sources */,
 				3749F94430C004C80059F926 /* MovieDetailRouter.swift in Sources */,
 				3749F91A30BEC0870059F926 /* MovieViewController.swift in Sources */,
+				37C331BD30C2A90B00E03385 /* ReviewInteractor.swift in Sources */,
+				37C331C030C2A9A600E03385 /* ReviewPresenter.swift in Sources */,
 				3727E8FE30BD7222000A88FC /* GenrePresenter.swift in Sources */,
+				37C331C330C2B0C100E03385 /* ReviewTableViewCell.swift in Sources */,
 				3727E8F430BD5DC0000A88FC /* GenreContracts.swift in Sources */,
 				3749F91830BEC0640059F926 /* MovieCollectionViewCell.swift in Sources */,
 				3749F91530BEBBA90059F926 /* MoviePresenter.swift in Sources */,

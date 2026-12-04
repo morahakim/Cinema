@@ -11,6 +11,7 @@ protocol TMDBAPIServiceProtocol {
     func fetchMovieGenres() async throws -> [Genre]
     func fetchMovies(genreId: Int, page: Int) async throws -> MovieResponse
     func fetchMovieDetails(movieId: Int) async throws -> MovieDetail
+    func fetchReviews(movieId: Int, page: Int) async throws -> ReviewResponse
 }
 
 final class TMDBAPIService: TMDBAPIServiceProtocol {
@@ -125,6 +126,33 @@ final class TMDBAPIService: TMDBAPIServiceProtocol {
         
         do {
             return try JSONDecoder().decode(MovieDetail.self, from: data)
+        } catch {
+            throw TMDBError.decodingFailed
+        }
+    }
+    
+    func fetchReviews(movieId: Int, page: Int) async throws -> ReviewResponse {
+        guard let url = URL(string: "\(baseURL)/movie/\(movieId)/reviews?page=\(page)") else {
+            throw TMDBError.invalidURL
+        }
+        
+        var urlRequest = URLRequest(url: url)
+        urlRequest.httpMethod = "GET"
+        urlRequest.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+        urlRequest.setValue("application/json", forHTTPHeaderField: "Accept")
+        
+        let (data, response) = try await URLSession.shared.data(for: urlRequest)
+        
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw TMDBError.invalidResponse
+        }
+        
+        guard (200...299).contains(httpResponse.statusCode) else {
+            throw TMDBError.httpError(statusCode: httpResponse.statusCode)
+        }
+        
+        do {
+            return try JSONDecoder().decode(ReviewResponse.self, from: data)
         } catch {
             throw TMDBError.decodingFailed
         }
