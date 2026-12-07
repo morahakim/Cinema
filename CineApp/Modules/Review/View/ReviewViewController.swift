@@ -113,15 +113,15 @@ final class ReviewViewController: UIViewController {
 
 extension ReviewViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        guard let cell = tableView.dequeueReusableCell(withIdentifier: ReviewTableViewCell.identifier, for: indexPath) as? ReviewTableViewCell else {
-            return UITableViewCell()
-        }
         
+        let cell = tableView.dequeueReusableCell(withIdentifier: ReviewTableViewCell.identifier, for: indexPath) as! ReviewTableViewCell
+        cell.configure(with: reviews[indexPath.row])
+
         return cell
     }
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        reviews.count
+        return reviews.count
     }
 }
 
@@ -155,6 +155,7 @@ extension ReviewViewController: ReviewViewProtocol {
     func showEmptyState() {
         reviews = []
         tableView.reloadData()
+        emptyLabel.text = "No reviews available"
         emptyLabel.isHidden = false
     }
     

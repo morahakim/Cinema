@@ -44,6 +44,7 @@ final class MovieDetailPresenter: MovieDetailPresenterProtocol {
             
             do {
                 let detail = try await interactor.fetchMovieDetails(movieId: movieId)
+                view?.showMovieDetail(detail)
             } catch {
                 view?.showError(error.localizedDescription)
             }

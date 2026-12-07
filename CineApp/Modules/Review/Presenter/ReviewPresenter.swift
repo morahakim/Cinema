@@ -19,11 +19,10 @@ final class ReviewPresenter: ReviewPresenterProtocol {
     private var totalPage = 1
     private var isLoading = false
     
-    init(view: ReviewViewProtocol? = nil, interactor: ReviewInteractorInputProtocol, movieId: Int, reviews: [Review], currentPage: Int = 1, totalPage: Int = 1, isLoading: Bool = false) {
+    init(view: ReviewViewProtocol? = nil, interactor: ReviewInteractorInputProtocol, movieId: Int, currentPage: Int = 1, totalPage: Int = 1, isLoading: Bool = false) {
         self.view = view
         self.interactor = interactor
         self.movieId = movieId
-        self.reviews = reviews
         self.currentPage = currentPage
         self.totalPage = totalPage
         self.isLoading = isLoading

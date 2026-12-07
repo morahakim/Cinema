@@ -11,6 +11,8 @@ final class MovieDetailViewController: UIViewController {
     private let scrollView = UIScrollView()
     private let contentView = UIView()
     
+    private var currentMovieId: Int?
+    
     var presenter: MovieDetailPresenterProtocol?
     
     private let backdropImage: UIImageView = {
@@ -50,6 +52,14 @@ final class MovieDetailViewController: UIViewController {
         return label
     }()
     
+    private let reviewButton: UIButton = {
+        let button = UIButton(type: .system)
+        button.setTitle("See All Reviews", for: .normal)
+        button.titleLabel?.font = .boldSystemFont(ofSize: 16)
+        button.setTitleColor(.systemBlue, for: .normal)
+        return button
+    }()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupView()
@@ -69,10 +79,19 @@ final class MovieDetailViewController: UIViewController {
             titleLabel,
             metaDataLabel,
             overviewTitleLabel,
-            overviewLabel].forEach {
+            overviewLabel,
+            reviewButton].forEach {
                 contentView.addSubview($0)
             }
         
+        reviewButton.addTarget(self, action: #selector(navigateToReview), for: .touchUpInside)
+    }
+    
+    @objc private func navigateToReview() {
+        guard let movieId = currentMovieId else { return }
+        
+        let view = ReviewRouter.createModule(movieId: movieId)
+        navigationController?.pushViewController(view, animated: true)
     }
     
     private func setupLayout() {
@@ -80,7 +99,7 @@ final class MovieDetailViewController: UIViewController {
         contentView.translatesAutoresizingMaskIntoConstraints = false
         
         [
-            backdropImage, titleLabel, metaDataLabel, overviewTitleLabel, overviewLabel
+            backdropImage, titleLabel, metaDataLabel, overviewTitleLabel, overviewLabel, reviewButton
         ].forEach {
             $0.translatesAutoresizingMaskIntoConstraints = false
         }
@@ -117,7 +136,10 @@ final class MovieDetailViewController: UIViewController {
             overviewLabel.topAnchor.constraint(equalTo: overviewTitleLabel.bottomAnchor, constant: 8),
             overviewLabel.leadingAnchor.constraint(equalTo: titleLabel.leadingAnchor),
             overviewLabel.trailingAnchor.constraint(equalTo: titleLabel.trailingAnchor),
-            overviewLabel.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -24)
+            
+            reviewButton.topAnchor.constraint(equalTo: overviewLabel.bottomAnchor, constant: 24),
+            reviewButton.leadingAnchor.constraint(equalTo: titleLabel.leadingAnchor),
+            reviewButton.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -24)
         ])
     }
 }
@@ -145,6 +167,7 @@ extension MovieDetailViewController: MovieDetailViewProtocol {
         """
 
         overviewLabel.text = detail.overview.isEmpty ? "No overview" : detail.overview
+        currentMovieId = detail.id
 
         if let backdropPath = detail.backdropPath,
            let url = URL(string: "https://image.tmdb.org/t/p/w780\(backdropPath)") {
